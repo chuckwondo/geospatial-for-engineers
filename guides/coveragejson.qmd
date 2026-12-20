@@ -247,7 +247,8 @@ property, all sharing the same domain.
 </svg>
 </div>
 ```
-A coverage function maps a domain (positions in space and time) to a range (the measured values).
+A coverage function maps a domain (positions in space and time) to a range (the measured
+values).
 :::
 
 That sentence is doing a lot of work, so let us unpack it with a little
@@ -328,7 +329,9 @@ property, so each has its own range. The shared inputs are described once, in
 </svg>
 </div>
 ```
-One coverage, one shared domain, multiple ranges: the positions are described once in `domain`, and each property gets its own array of values in `ranges`: one range per property.
+One coverage, one shared domain, multiple ranges: the positions are described once in
+`domain`, and each property gets its own array of values in `ranges`: one range per
+property.
 :::
 
 Whatever shape the positions take, a coverage bundles them and their values
@@ -364,7 +367,8 @@ These two axes are independent: any combination is possible.
 | **Gridded**     | a temperature map                | a land-cover map                 |
 | **Non-gridded** | temperatures at weather stations | flood-risk class at sample sites |
 
-: Two independent axes of variation (gridded vs non-gridded, continuous vs categorical), with an example in each combination. {#tbl-variation}
+: Two independent axes of variation (gridded vs non-gridded, continuous vs categorical),
+with an example in each combination. {#tbl-variation}
 
 ### Positions, dimensions, and axes {#sec-positions}
 
@@ -379,8 +383,8 @@ familiar dimensions are:
 Each dimension has an **axis**: the ordered list of coordinate values the data is
 sampled at along that dimension. A small temperature grid might have an `x` axis
 of the longitudes `[12.0, 12.5, 13.0]` and a `y` axis of the latitudes
-`[45.0, 45.5]`. Together, pairing every `x` with every `y`, those axes describe a 3-by-2 grid of
-six positions (3 × 2), and the coverage carries a value for each.
+`[45.0, 45.5]`. Together, pairing every `x` with every `y`, those axes describe a 3-by-2
+grid of six positions (3 × 2), and the coverage carries a value for each.
 
 This is the heart of how a coverage records *where* every value lives: list the
 coordinate values along each axis, then read the data values as filling in the
@@ -610,7 +614,9 @@ property. Lining the two objects up side by side makes the binding obvious:
 </svg>
 </div>
 ```
-The shared key (here `temperature`) is the glue: a parameter and the range with the same key describe the same property. A second property simply adds a second matching key in each object.
+The shared key (here `temperature`) is the glue: a parameter and the range with the same
+key describe the same property. A second property simply adds a second matching key in
+each object.
 :::
 
 The parameter says what the numbers mean; the range holds the numbers. A document
@@ -746,7 +752,8 @@ the ones you will meet most often are:
 | `Trajectory`    | A path traced through space and time                | a `composite` axis of (t, x, y[, z]) tuples    |
 | `Polygon`       | An area bounded by a ring of vertices               | a `composite` axis holding polygon rings       |
 
-: The `domainType` values you will meet most often: the shape each describes and the axes it uses. {#tbl-domain-types}
+: The `domainType` values you will meet most often: the shape each describes and the
+axes it uses. {#tbl-domain-types}
 
 A few patterns are worth noticing. Types whose positions form a clean grid
 (`Point`, `PointSeries`, `Grid`, ...) list each spatial dimension as its own axis.
@@ -863,7 +870,15 @@ standard type lets generic software know what to expect.)
 </svg>
 </div>
 ```
-The common domain types, grouped by how their axes are structured: the same split the table draws in words. The **individual-axis** types name each spatial dimension as its own axis, so the multi-valued one stands out: time (`t`) for `PointSeries`, the vertical (`z`) for `VerticalProfile`, both `x` and `y` for `Grid`. The **composite-axis** types have no row-and-column structure, so a single `composite` axis lists their positions as coordinate tuples (@sec-axes). Each shape also has a `...Series` form that adds a `t` axis to carry it through time; the full vocabulary, including `Section`, is in [specification Section 9.10](https://docs.ogc.org/cs/21-069r2/21-069r2.html#_2ebca2a8-cdde-41b4-ad83-2ede16d3792e).
+The common domain types, grouped by how their axes are structured: the same split the
+table draws in words. The **individual-axis** types name each spatial dimension as its
+own axis, so the multi-valued one stands out: time (`t`) for `PointSeries`, the vertical
+(`z`) for `VerticalProfile`, both `x` and `y` for `Grid`. The **composite-axis** types
+have no row-and-column structure, so a single `composite` axis lists their positions as
+coordinate tuples (@sec-axes). Each shape also has a `...Series` form that adds a `t`
+axis to carry it through time; the full vocabulary, including `Section`, is in
+[specification Section
+9.10](https://docs.ogc.org/cs/21-069r2/21-069r2.html#_2ebca2a8-cdde-41b4-ad83-2ede16d3792e).
 :::
 
 The `...Series` forms repay a closer look, because they make the
@@ -975,7 +990,14 @@ exactly what a time series is.
 </svg>
 </div>
 ```
-A `MultiPointSeries` reading a sensor network at three times. The dots are the **domain**: the same positions in every frame, fixed because the geometry does not move. The label on each dot is the **range**: the value measured there, which changes from `t0` to `t1` to `t2`. Following the highlighted station (the dashed arrows) makes the split plain: its position (`x=12.5, y=45.3`) is identical in all three frames while its value rises then falls. A single multi-valued `t` axis carries the whole geometry through time; that added `t` axis is all that separates a `...Series` type from its plain form.
+A `MultiPointSeries` reading a sensor network at three times. The dots are the
+**domain**: the same positions in every frame, fixed because the geometry does not move.
+The label on each dot is the **range**: the value measured there, which changes from
+`t0` to `t1` to `t2`. Following the highlighted station (the dashed arrows) makes the
+split plain: its position (`x=12.5, y=45.3`) is identical in all three frames while its
+value rises then falls. A single multi-valued `t` axis carries the whole geometry
+through time; that added `t` axis is all that separates a `...Series` type from its
+plain form.
 :::
 
 ### How axes encode their coordinates {#sec-axes}
@@ -1031,7 +1053,8 @@ grid of six positions.
 </svg>
 </div>
 ```
-Two individual axes (three longitudes and two latitudes) cross-product to fill all six cells of a regular 2 × 3 lattice: a gridded coverage.
+Two individual axes (three longitudes and two latitudes) cross-product to fill all six
+cells of a regular 2 × 3 lattice: a gridded coverage.
 :::
 
 A domain needs at least `x` and `y` (the table in @sec-domain-types lists them as always
@@ -1138,7 +1161,12 @@ readers can each derive an answer, disagree, and both still conform.
 </svg>
 </div>
 ```
-With no `bounds`, the same six positions support two different grids, and nothing in the document chooses between them. The ambiguity belongs to each axis separately, and crossing two axes compounds it: read every coordinate as its cell's center and the shaded grid is meant; read each as its cell's edge and the dashed one is, with every position landing on a corner. The two grids sit half a cell apart along both axes at once.
+With no `bounds`, the same six positions support two different grids, and nothing in the
+document chooses between them. The ambiguity belongs to each axis separately, and
+crossing two axes compounds it: read every coordinate as its cell's center and the
+shaded grid is meant; read each as its cell's edge and the dashed one is, with every
+position landing on a corner. The two grids sit half a cell apart along both axes at
+once.
 :::
 
 ::: {.callout-warning}
@@ -1243,7 +1271,9 @@ without inventing positions that were never sampled.
 </svg>
 </div>
 ```
-Three points sit at irregular, off-lattice positions over a faint reference grid (sharing no `x`'s or `y`'s to factor into axes), so a **composite axis** lists each as a coordinate tuple.
+Three points sit at irregular, off-lattice positions over a faint reference grid
+(sharing no `x`'s or `y`'s to factor into axes), so a **composite axis** lists each as a
+coordinate tuple.
 :::
 
 Such geometries use a single axis, conventionally named `composite`, whose `values`
@@ -1314,7 +1344,8 @@ composite axis, one corner per line:
 </svg>
 </div>
 ```
-A polygon is a list of rings: a tilted outer boundary with a triangular inner ring punched out as a hole, its winding shown. The exact corners are in the JSON below.
+A polygon is a list of rings: a tilted outer boundary with a triangular inner ring
+punched out as a hole, its winding shown. The exact corners are in the JSON below.
 :::
 
 ```json
@@ -1439,7 +1470,14 @@ two-dimensional field: one value at every (station, depth) pair
 </svg>
 </div>
 ```
-A `Section` reads as an equation: `Trajectory` &times; `VerticalProfile`. The ship's track is a **composite axis** of `(t, x, y)` tuples (one per station, listed beneath the equation) and crossing it with the **`z` axis** of depths fills the **curtain**, a value at each (station, depth). One highlight ties the three views together: as it steps from station to station it rings the dot on the track, the row in the composite-axis list (where the time `t` ticks forward), and the column in the curtain: the geometry carried through time. A real transect's stations are not evenly spaced; the even grid is only for legibility.
+A `Section` reads as an equation: `Trajectory` &times; `VerticalProfile`. The ship's
+track is a **composite axis** of `(t, x, y)` tuples (one per station, listed beneath the
+equation) and crossing it with the **`z` axis** of depths fills the **curtain**, a value
+at each (station, depth). One highlight ties the three views together: as it steps from
+station to station it rings the dot on the track, the row in the composite-axis list
+(where the time `t` ticks forward), and the column in the curtain: the geometry carried
+through time. A real transect's stations are not evenly spaced; the even grid is only
+for legibility.
 :::
 
 In the document, those two axes sit side by side. The **composite axis** carries
@@ -1536,7 +1574,9 @@ the `y = 1` row. Laid out as a grid:
 </svg>
 </div>
 ```
-Reading the flat `values` onto the grid: with `axisNames` `["y","x"]` the last-named axis, `x`, varies fastest, so the first three values fill row `y0` and the next three fill row `y1`.
+Reading the flat `values` onto the grid: with `axisNames` `["y","x"]` the last-named
+axis, `x`, varies fastest, so the first three values fill row `y0` and the next three
+fill row `y1`.
 :::
 
 The mapping between a cell and its slot in `values` is arithmetic: for a shape
@@ -1594,7 +1634,9 @@ range.
 </svg>
 </div>
 ```
-The original array we will tile: one logical `NdArray` of shape `[4, 600, 800]` over axes `t`, `y`, `x`, drawn as a deck of four time-step sheets (the `t` axis is the stack's depth). The two tile sets below each cut *this* array a different way.
+The original array we will tile: one logical `NdArray` of shape `[4, 600, 800]` over
+axes `t`, `y`, `x`, drawn as a deck of four time-step sheets (the `t` axis is the
+stack's depth). The two tile sets below each cut *this* array a different way.
 :::
 
 A `TiledNdArray` keeps the familiar `axisNames` and `shape` (still describing the
@@ -1653,7 +1695,9 @@ you read each `tileShape` against `shape` position by position:
 | `x`  | 800     | `400`: 800 &divide; 400 &rarr; 2 slices | `null`: full width &rarr; 1 slice |
 | **tiles** | | 1 &times; 2 &times; 2 = **4** | 4 &times; 1 &times; 1 = **4** |
 
-: How each tile set slices the `[4, 600, 800]` array: read each `tileShape` entry against the axis `shape` on its left; multiplying the per-axis slice counts gives the tile total (**4** either way). {#tbl-tileset-cuts}
+: How each tile set slices the `[4, 600, 800]` array: read each `tileShape` entry
+against the axis `shape` on its left; multiplying the per-axis slice counts gives the
+tile total (**4** either way). {#tbl-tileset-cuts}
 
 The **spatial** tile set leaves `t` as `null`, so each of its four tiles is one
 spatial quadrant (300 in `y` by 400 in `x`) that still carries all four time
@@ -1716,7 +1760,11 @@ whole time range fetches just the tile covering it (@fig-tiled-spatial).
 </svg>
 </div>
 ```
-The **spatial** tile set (`tileShape [null, 300, 400]`): four tiles in a 2 &times; 2 grid, each a quarter of the `x`/`y` plane that still keeps all four time steps (a deck of shape `[4, 300, 400]`). Each tile carries its indices `{y}`, `{x}` and the URL they produce from the template `https://example.com/spatial/{y}/{x}.covjson`. The dashed lines mark the 400/300 split on the `x`/`y` axes.
+The **spatial** tile set (`tileShape [null, 300, 400]`): four tiles in a 2 &times; 2
+grid, each a quarter of the `x`/`y` plane that still keeps all four time steps (a deck
+of shape `[4, 300, 400]`). Each tile carries its indices `{y}`, `{x}` and the URL they
+produce from the template `https://example.com/spatial/{y}/{x}.covjson`. The dashed
+lines mark the 400/300 split on the `x`/`y` axes.
 :::
 
 The `urlTemplate` is how a client turns a tile's position into a request. Reading
@@ -1742,7 +1790,10 @@ rule to all four spatial tiles gives @tbl-spatial-urls.
 | top-left      | 1     | 0     | `…/spatial/1/0.covjson` |
 | top-right     | 1     | 1     | `…/spatial/1/1.covjson` |
 
-: The four tiles of the spatial tile set. Its `urlTemplate` `https://example.com/spatial/{y}/{x}.covjson` expands to each tile's URL by substituting that tile's `{y}`/`{x}` indices; with `y` increasing upward, `{y} = 0` is the bottom row. {#tbl-spatial-urls}
+: The four tiles of the spatial tile set. Its `urlTemplate`
+`https://example.com/spatial/{y}/{x}.covjson` expands to each tile's URL by substituting
+that tile's `{y}`/`{x}` indices; with `y` increasing upward, `{y} = 0` is the bottom
+row. {#tbl-spatial-urls}
 
 A caveat on relative URLs: the standard defines `urlTemplate` as an RFC 6570
 template and its examples use absolute URLs, but it says nothing about resolving a
@@ -1823,7 +1874,10 @@ by step fetches those instead (@fig-tiled-temporal).
 </svg>
 </div>
 ```
-The **temporal** tile set (`tileShape [1, null, null]`): four tiles, one per time step, laid out along `t`. Each is a single full-extent `[1, 600, 800]` image, carrying its index `{t}` and the URL it produces from the template `https://example.com/temporal/{t}.covjson`.
+The **temporal** tile set (`tileShape [1, null, null]`): four tiles, one per time step,
+laid out along `t`. Each is a single full-extent `[1, 600, 800]` image, carrying its
+index `{t}` and the URL it produces from the template
+`https://example.com/temporal/{t}.covjson`.
 :::
 
 Same logical array, two delivery layouts; the client picks the one that matches
@@ -2021,7 +2075,8 @@ axis named in `axisNames`.
 | 2nd: `2`      | `y`                     | 2     | two latitude rows        |
 | 3rd: `3`      | `x`                     | 3     | three longitude columns  |
 
-: How the three `shape` entries line up with the axes named in `axisNames` for the grid example. {#tbl-shape-align}
+: How the three `shape` entries line up with the axes named in `axisNames` for the grid
+example. {#tbl-shape-align}
 
 Multiplying the counts (1 x 2 x 3) gives six, which is exactly the number of
 entries in `values`. Applying the row-major rule from @sec-ndarray (the last-named
@@ -2171,7 +2226,9 @@ Reading it:
 </svg>
 </div>
 ```
-A PointSeries pins the location and lets time vary: at one fixed point (lon 12.5, lat 45.3), the four readings trace a day's warm-up to a noon peak and cool-down. The time axis is the domain; the temperatures are the range.
+A PointSeries pins the location and lets time vary: at one fixed point (lon 12.5, lat
+45.3), the four readings trace a day's warm-up to a noon peak and cool-down. The time
+axis is the domain; the temperatures are the range.
 :::
 
 The air warms from 14.2 degrees Celsius at midnight to a 19.5-degree peak at noon,

@@ -11,8 +11,16 @@ indent_style = space
 indent_size = 2
 
 # Markdown / Quarto: two trailing spaces are a hard line break, so don't trim.
+# Prose wraps at 88 columns, which the markdownlint-cli2 hook enforces. There is no
+# max_line_length here, because editors that read it (e.g., Vim and Neovim) hard-wrap
+# every line, including the tables, headings, and code the hook exempts.
 [*.{md,qmd}]
 trim_trailing_whitespace = false
+
+# YAML: comments wrap at 88 columns, which the yaml-comment-width hook enforces. Vim
+# and Neovim wrap only comments in YAML, so max_line_length matches the hook here.
+[*.{yml,yaml}]
+max_line_length = 88
 
 # Python (future executable guides) uses 4-space indentation.
 [*.py]
