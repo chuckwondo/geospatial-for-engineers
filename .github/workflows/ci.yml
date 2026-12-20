@@ -72,6 +72,19 @@ jobs:
           # Pinned for the same reason every hook `rev:` is a SHA: the input
           # defaults to `latest`, which would download and execute an unpinned
           # binary on every run, the very hole the pinning exists to close, one
-          # layer down. Dependabot bumps the action, not this input, so bump it
-          # by hand alongside the local prek.
-          prek-version: "0.4.10"
+          # layer down.
+          #
+          # The version alone does not guarantee a verified binary, so the checksum is
+          # pinned too. The action verifies the download against checksums it bundles
+          # for the prek releases it knows, and for any other version it logs "skipping
+          # verification" and runs the binary anyway. With `sha256` set, every version
+          # is verified, and a version bump without its checksum fails the job rather
+          # than passing unverified. The value comes from the release's
+          # `prek-x86_64-unknown-linux-gnu.tar.gz.sha256` asset, which matches the
+          # archive the ubuntu-latest runner downloads.
+          #
+          # Dependabot bumps the action, not these inputs, so bump both by hand. Nothing
+          # in the repo pins the local prek, so after upgrading yours, bump these to
+          # match.
+          prek-version: "0.6.1"
+          sha256: "4b227c3b6c6d0cba663971b1e0ad5a9c10eae0cc40bf5690778201e08be5c9b5"
