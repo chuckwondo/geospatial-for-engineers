@@ -153,6 +153,9 @@ Two things worth knowing, because both were nearly missed:
   (`—`). When editing, treat an existing `--` as a smell: try the alternatives
   first.
 - `e.g.,` / `i.e.,` with a trailing comma; write "Section" not the section symbol.
+- **Wrap Markdown and Quarto prose at 88 columns, not 80**, and YAML comments at 88 too.
+  `.markdownlint-cli2.yaml` and the `yaml-comment-width` hook enforce both. Rewrap only
+  the paragraphs you change, and leave what cannot wrap (tables, URLs, headings) whole.
 - Cite specs precisely: canonical document id + a deep link to the exact heading
   anchor (CovJSON = OGC 21-069r2,
   [docs.ogc.org/cs/21-069r2](https://docs.ogc.org/cs/21-069r2/21-069r2.html)).

@@ -1,0 +1,13 @@
+# Read by the pre-commit hook and by editor plugins built on markdownlint, e.g., VS
+# Code's, which lints `.md` but not `.qmd` (Quarto gives `.qmd` its own language).
+#
+# Only the line-length rule is on, because this repo enforces a wrap width, not a
+# full Markdown style.
+config:
+  default: false
+  MD013:
+    line_length: 88
+    # Exempt because they cannot wrap. Front matter is skipped by default.
+    code_blocks: false
+    tables: false
+    headings: false

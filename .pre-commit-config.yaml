@@ -57,6 +57,33 @@ repos:
     hooks:
       - id: gitlint
 
+  # Markdown and Quarto prose wraps at 88 columns. `.markdownlint-cli2.yaml` contains
+  # the rule and says which editors also apply it. The hook's own `types: [markdown]`
+  # misses `.qmd`, so `types` and `files` are overridden here.
+  - repo: https://github.com/DavidAnson/markdownlint-cli2
+    rev: d4df4cec471ce155946474590d7b95920f623ccb # v0.24.2
+    hooks:
+      - id: markdownlint-cli2
+        types: [text]
+        files: '\.(md|qmd)$'
+
+  # YAML comments wrap at 88 columns. The hook checks each line that starts with `#`,
+  # including `#` lines inside a block scalar such as a `run: |` script. A line that
+  # starts with a value is exempt, along with any comment at its end, because some
+  # values cannot break (e.g., a SHA-pinned `uses:` line).
+  - repo: local
+    hooks:
+      - id: yaml-comment-width
+        name: YAML comments wrap at 88 columns
+        language: pygrep
+        types: [yaml]
+        # Flags a `#` line once a word on it starts past column 88. A last word that
+        # starts by column 88 may run past it, so an unbreakable URL passes, the same
+        # allowance markdownlint's MD013 makes in Markdown. It counts bytes, so a
+        # comment with non-ASCII characters is flagged a few columns early. Switch to
+        # a script that counts characters if one trips it.
+        entry: '^(?=[ \t]*#).{88,}(?<=[ \t])'
+
   # Fail if any hook `rev:` is a bare tag instead of a commit SHA -- catches a
   # `prek autoupdate` that was not followed by ./scripts/pin-precommit-shas.sh.
   - repo: local
@@ -66,5 +93,4 @@ repos:
         language: pygrep
         files: '^\.pre-commit-config\.yaml$'
         # Matches a rev: whose value has a non-hex char (i.e. a tag, not a SHA).
-        # Lookahead-free so it works under prek's (Rust) regex engine too.
         entry: '(?m)^\s*rev:\s+[0-9a-fA-F]*[^0-9a-fA-F\s#]'
