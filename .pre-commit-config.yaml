@@ -2,13 +2,19 @@
 # `pre-commit install`); run on demand with `prek run --all-files`. prek
 # (https://github.com/j178/prek) is a fast drop-in that reads this same file.
 #
-# Each `rev` is pinned to a commit SHA (tag in the trailing comment) so a
-# repointed tag cannot silently change the code these hooks run. To update:
+# Each `rev` is pinned to a commit SHA (tag in the trailing comment) so a repointed tag
+# cannot silently change the code these hooks run. Dependabot proposes hook updates
+# weekly. To update by hand, run `prek update`.
 #
-#     prek autoupdate && ./scripts/pin-precommit-shas.sh
-#
-# autoupdate moves revs to the latest tags; the script re-pins them to SHAs.
-# The rev-must-be-sha hook below fails if that re-pin step is skipped.
+# The `update` key's `freeze` needs prek 0.4.10 or later. Stock pre-commit warns about
+# the two prek-only keys and ignores them.
+minimum_prek_version: "0.4.10"
+# `prek update` takes each hook's newest tag at least cooldown_days old and pins its SHA
+# with a `# frozen: <tag>` comment. The cooldowns-must-match hook keeps cooldown_days
+# equal to the cooldowns in `.github/dependabot.yml`.
+update:
+  cooldown_days: 7
+  freeze: true
 
 # `prek install` installs only the pre-commit shim by default, which silently
 # leaves the commit-msg hook below inert. Naming both here makes one bare
@@ -84,13 +90,28 @@ repos:
         # a script that counts characters if one trips it.
         entry: '^(?=[ \t]*#).{88,}(?<=[ \t])'
 
-  # Fail if any hook `rev:` is a bare tag instead of a commit SHA -- catches a
-  # `prek autoupdate` that was not followed by ./scripts/pin-precommit-shas.sh.
+  # Fail if any hook `rev:` is not a full commit SHA, which catches a tag or a short SHA
+  # left by an update that did not freeze.
   - repo: local
     hooks:
       - id: rev-must-be-sha
-        name: pre-commit revs must be SHA-pinned (run ./scripts/pin-precommit-shas.sh)
+        name: pre-commit revs must be SHA-pinned (run prek update)
         language: pygrep
         files: '^\.pre-commit-config\.yaml$'
-        # Matches a rev: whose value has a non-hex char (i.e. a tag, not a SHA).
-        entry: '(?m)^\s*rev:\s+[0-9a-fA-F]*[^0-9a-fA-F\s#]'
+        # Matches a rev: whose value is not 40 hex characters followed by whitespace or
+        # the end of the line.
+        entry: '(?m)^\s*rev:(?!\s+[0-9a-fA-F]{40}(?:\s|$))'
+
+  # Fail unless every update cooldown is 7 days: `update.cooldown_days` in this file and
+  # each Dependabot `cooldown` in `.github/dependabot.yml`. To change the hold, change
+  # all of them and the 7 in this hook's regex together. A Dependabot ecosystem without
+  # a `cooldown` key escapes this check, because pygrep can flag a wrong value but not a
+  # missing one.
+  - repo: local
+    hooks:
+      - id: cooldowns-must-match
+        name: update cooldowns must all be 7 days
+        language: pygrep
+        files: '^(\.pre-commit-config\.yaml|\.github/dependabot\.yml)$'
+        # Matches a cooldown_days or default-days key whose value is not 7.
+        entry: '^\s*(?:cooldown_days|default-days):(?!\s+7(?:\s|$))'

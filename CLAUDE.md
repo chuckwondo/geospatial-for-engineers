@@ -96,10 +96,9 @@ job**, not by what would make the series feel complete.
   runs an offline lychee link-check; `publish.yml` deploys to GitHub Pages via
   OIDC (no `gh-pages` branch, no secret), serving the live site at
   <https://chuckwondo.github.io/geospatial-for-engineers/>; `dependabot.yml` does
-  weekly github-actions bumps; `.pre-commit-config.yaml`
-  (+ `scripts/pin-precommit-shas.sh`), `.editorconfig`, `.gitattributes` cover
-  local hygiene. All Actions and pre-commit revs are SHA-pinned with tag
-  comments; run `prek run --all-files`.
+  weekly github-actions and pre-commit bumps; `.pre-commit-config.yaml`,
+  `.editorconfig`, `.gitattributes` cover local hygiene. All Actions and pre-commit
+  revs are SHA-pinned with tag comments. Run the hooks with `prek run --all-files`.
   - **`prek install` is required, per clone, and nothing enforces it.** It was
     never run here until 2026-07-16, so every hook was inert for the repo's
     first month: they only fired when someone typed `prek run --all-files` by

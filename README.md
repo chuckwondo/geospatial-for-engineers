@@ -46,8 +46,8 @@ further guides are added as they are written.
 every push and pull request. Local checks are configured in
 `.pre-commit-config.yaml` (file hygiene, spell-check, workflow lint/security);
 install them with `prek install` (or `pre-commit install`) and run with
-`prek run --all-files`. All GitHub Actions and pre-commit hooks are pinned to
-commit SHAs; refresh them with `prek autoupdate && scripts/pin-precommit-shas.sh`.
+`prek run --all-files`. All GitHub Actions and pre-commit hooks are pinned to commit
+SHAs. Dependabot proposes updates weekly, and `prek update` updates the hooks by hand.
 
 ## Publishing
 
@@ -66,10 +66,10 @@ This project is dual-licensed to match what it contains:
   [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
   Reuse, adapt, and translate freely, including commercially; just give credit.
   Full text in [`LICENSE`](LICENSE).
-- **Code** (`_quarto.yml`, `custom.scss`, `caption-labels.html`, everything
-  under `scripts/`, the GitHub Actions workflows, and any future source) is
-  licensed under the [MIT License](https://opensource.org/license/mit). Full
-  text in [`LICENSE-CODE`](LICENSE-CODE).
+- **Code** (`_quarto.yml`, `custom.scss`, `caption-labels.html`, the GitHub Actions
+  workflows, and any future source) is licensed under the
+  [MIT License](https://opensource.org/license/mit). Full text in
+  [`LICENSE-CODE`](LICENSE-CODE).
 
 Copyright (c) 2026 Charles "Chuck" Daniels. Suggested attribution: "Chuck
 Daniels, Geospatial for Engineers."
